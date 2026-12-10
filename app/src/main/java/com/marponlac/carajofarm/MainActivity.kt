@@ -40,16 +40,24 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.marponlac.carajofarm.ui.BarraNavegacion
 import com.marponlac.carajofarm.ui.Registro
-import com.marponlac.carajofarm.ui.theme.Proyecto_EjemploTheme
+import com.marponlac.carajofarm.ui.theme.CarajoFarm_Theme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            Proyecto_EjemploTheme {
-                Scaffold( modifier = Modifier.fillMaxSize() ) {
+            CarajoFarm_Theme {
+                val navController = rememberNavController()
+                val backStackEntry by navController.currentBackStackEntryAsState()
+                val rutaActual = backStackEntry?.destination?.route
+                Scaffold( modifier = Modifier.fillMaxSize(), bottomBar = { if (rutaActual != "registro" && rutaActual != "inicio"){
+                    BarraNavegacion()
+                } } ) {
                     innerPadding ->
                     Registro(modifier = Modifier.padding(innerPadding))
                     //Tragaperras(modifier = Modifier.padding(innerPadding))
@@ -392,7 +400,7 @@ fun Tragaperras(modifier: Modifier){
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-    Proyecto_EjemploTheme {
+    CarajoFarm_Theme {
         Greeting("Android")
     }
 }

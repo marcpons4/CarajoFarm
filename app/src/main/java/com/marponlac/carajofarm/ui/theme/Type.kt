@@ -5,26 +5,34 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-val AppTypography = Typography(
-
-    headlineLarge = TextStyle(
-        fontFamily = AngkorFontFamily,
-        fontWeight = FontWeight.Normal,
-        fontSize = 32.sp
-    ),
-
-    headlineMedium = TextStyle(
-        fontFamily = AngkorFontFamily,
-        fontWeight = FontWeight.Normal,
-        fontSize = 24.sp
-    ),
-
-    titleLarge = TextStyle(
-        fontFamily = AngkorFontFamily,
-        fontWeight = FontWeight.Normal,
-        fontSize = 20.sp
+val AppTypography = Typography().run {
+    val angkor = TextStyle(
+        fontFamily = AngkorFontFamily
     )
-)
+
+    copy(
+        displayLarge = displayLarge.merge(angkor),
+        displayMedium = displayMedium.merge(angkor),
+        displaySmall = displaySmall.merge(angkor),
+
+        headlineLarge = headlineLarge.merge(angkor),
+        headlineMedium = headlineMedium.merge(angkor),
+        headlineSmall = headlineSmall.merge(angkor),
+
+        titleLarge = titleLarge.merge(angkor),
+        titleMedium = titleMedium.merge(angkor),
+        titleSmall = titleSmall.merge(angkor),
+
+        bodyLarge = bodyLarge.merge(angkor),
+        bodyMedium = bodyMedium.merge(angkor),
+        bodySmall = bodySmall.merge(angkor),
+
+        labelLarge = labelLarge.merge(angkor),
+        labelMedium = labelMedium.merge(angkor),
+        labelSmall = labelSmall.merge(angkor)
+    )
+}
+
 
 
 // Set of Material typography styles to start with
