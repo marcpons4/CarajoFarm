@@ -40,7 +40,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.marponlac.proyecto_ejemplo.ui.theme.Proyecto_EjemploTheme
+import com.marponlac.carajofarm.ui.Registro
+import com.marponlac.carajofarm.ui.theme.Proyecto_EjemploTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

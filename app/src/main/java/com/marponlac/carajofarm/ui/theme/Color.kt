@@ -1,4 +1,4 @@
-package com.marponlac.proyecto_ejemplo.ui.theme
+package com.marponlac.carajofarm.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

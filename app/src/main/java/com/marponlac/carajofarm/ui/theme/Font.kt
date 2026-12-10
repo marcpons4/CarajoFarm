@@ -1,9 +1,9 @@
-package com.marponlac.proyecto_ejemplo.ui.theme
+package com.marponlac.carajofarm.ui.theme
 
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import com.marponlac.proyecto_ejemplo.R
+import com.marponlac.carajofarm.R
 
 val AngkorFontFamily = FontFamily(
     Font(

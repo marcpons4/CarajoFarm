@@ -22,9 +22,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.marponlac.proyecto_ejemplo.ui.theme.primario
-import com.marponlac.proyecto_ejemplo.ui.theme.secundario
-import com.marponlac.proyecto_ejemplo.ui.theme.texto
+import com.marponlac.carajofarm.ui.theme.primario
+import com.marponlac.carajofarm.ui.theme.secundario
+import com.marponlac.carajofarm.ui.theme.texto
 
 @Composable
 fun Registro(modifier: Modifier){
