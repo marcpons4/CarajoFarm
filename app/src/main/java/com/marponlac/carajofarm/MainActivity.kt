@@ -55,11 +55,12 @@ class MainActivity : ComponentActivity() {
                 val navController = rememberNavController()
                 val backStackEntry by navController.currentBackStackEntryAsState()
                 val rutaActual = backStackEntry?.destination?.route
-                Scaffold( modifier = Modifier.fillMaxSize(), bottomBar = { if (rutaActual != "registro" && rutaActual != "inicio"){
+                Scaffold( modifier = Modifier.fillMaxSize(), /*bottomBar = { if (rutaActual != "registro" && rutaActual != "inicio"){
                     BarraNavegacion()
-                } } ) {
+                } }*/ ) {
                     innerPadding ->
-                    Registro(modifier = Modifier.padding(innerPadding))
+                    FondoCarrusel(modifier = Modifier.padding(innerPadding))
+                    //Registro(modifier = Modifier.padding(innerPadding))
                     //Tragaperras(modifier = Modifier.padding(innerPadding))
                     //DiceGame(modifier = Modifier.padding(innerPadding))
                     //Ejercicio10(modifier = Modifier.padding(innerPadding))
