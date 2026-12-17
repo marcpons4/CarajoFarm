@@ -1,4 +1,4 @@
-package com.marponlac.carajofarm
+package com.marponlac.carajofarm.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -14,13 +14,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,35 +28,41 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.marponlac.carajofarm.R
 import com.marponlac.carajofarm.ui.theme.primario
 import com.marponlac.carajofarm.ui.theme.secundario
 import com.marponlac.carajofarm.ui.theme.texto
 
 @Composable
-fun Login(modifier: Modifier){
-    var nombre by rememberSaveable { mutableStateOf("") }
-    var password by rememberSaveable {mutableStateOf("") }
-    Column(modifier.fillMaxSize().padding(start = 30.dp, end = 30.dp, top = 60.dp, bottom = 90.dp).background(primario), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+fun Login(navController: NavController, viewModel: UsuarioViewModel){
+    Column(Modifier.fillMaxSize().padding(start = 30.dp, end = 30.dp, top = 60.dp, bottom = 90.dp).background(primario), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.padding(bottom = 20.dp)) {
             Box(Modifier.background(secundario).height(100.dp).width(300.dp), contentAlignment = Alignment.Center){
-                Text("Registro", color = texto, style = MaterialTheme.typography.headlineLarge)
+                Text("Inicio de sesión", color = texto, style = MaterialTheme.typography.headlineLarge)
             }
         }
         Row(Modifier.padding(bottom = 20.dp)) {
-            Campo(etiqueta = "Nombre", s = nombre) {nombre = it}
+            Campo(etiqueta = "Nombre", s = viewModel.nombre, onUserChange = {viewModel.actualizarNombre(it)})
         }
         Row(Modifier.padding(bottom = 20.dp)) {
-            Campo(etiqueta = "Contraseña", s = password) {password = it}
+            Campo(etiqueta = "Contraseña", s = viewModel.password, onUserChange = {viewModel.actualizarPassword(it)})
         }
         Row(Modifier.padding(bottom = 20.dp)) {
-            Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = secundario), modifier = Modifier.width(190.dp).height(50.dp)) {
-                Text("Registrarse", color = texto, style = MaterialTheme.typography.bodyMedium)
+            Button(onClick = {
+                navController.navigate(Pantalla.Home.ruta)
+                }, colors = ButtonDefaults.buttonColors(containerColor = secundario), modifier = Modifier.width(190.dp).height(50.dp)) {
+                Text("Iniciar sesión", color = texto, style = MaterialTheme.typography.bodyMedium)
             }
         }
         Row(Modifier.padding(bottom = 20.dp)) {
-            Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = secundario), modifier = Modifier.width(190.dp)) {
-                Text("Ya tienes cuenta?\nInicia sesión", color = texto, style = MaterialTheme.typography.bodyMedium)
+            Button(onClick = {
+                navController.navigate(Pantalla.Registro.ruta){
+                    popUpTo(Pantalla.Login.ruta){inclusive= true}
+                    launchSingleTop = true
+                }
+                }, colors = ButtonDefaults.buttonColors(containerColor = secundario), modifier = Modifier.width(190.dp)) {
+                Text("No tienes cuenta?\nRegístrate", color = texto, style = MaterialTheme.typography.bodyMedium)
             }
         }
         Row(Modifier.padding(bottom = 20.dp)) {
@@ -89,15 +92,4 @@ fun Login(modifier: Modifier){
             }
         }
     }
-}
-
-@Composable
-fun Campo(etiqueta :  String, s : String, onUserChange : (String) -> Unit){
-    TextField(value = s, onValueChange = {onUserChange(it)},
-        label = { Text(etiqueta, color = texto) },
-        colors = TextFieldDefaults.colors(
-            unfocusedContainerColor = secundario,
-            focusedContainerColor = secundario
-        ), shape = RoundedCornerShape(size = 10.dp)
-    )
 }

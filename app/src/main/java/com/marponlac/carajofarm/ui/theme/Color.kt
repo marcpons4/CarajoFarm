@@ -14,7 +14,8 @@ val primario = Color(0xFF815A3F)
 
 val acento = Color(0xFFFF9412)
 
-val secundario = Color(0xFF296A22)
+//val secundario = Color(0xFF296A22)
+val secundario = Color(0xFF2E9126)
 
 val fondo = Color(0xFFFFFFFF)
 

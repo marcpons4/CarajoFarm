@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.marponlac.carajofarm.ui.BarraNavegacion
-import com.marponlac.carajofarm.ui.Registro
+import com.marponlac.carajofarm.ui.CarajoFarmMain
 import com.marponlac.carajofarm.ui.theme.CarajoFarm_Theme
 
 class MainActivity : ComponentActivity() {
@@ -55,11 +55,13 @@ class MainActivity : ComponentActivity() {
                 val navController = rememberNavController()
                 val backStackEntry by navController.currentBackStackEntryAsState()
                 val rutaActual = backStackEntry?.destination?.route
-                Scaffold( modifier = Modifier.fillMaxSize(), /*bottomBar = { if (rutaActual != "registro" && rutaActual != "inicio"){
-                    BarraNavegacion()
-                } }*/ ) {
+                Scaffold( modifier = Modifier.fillMaxSize(), bottomBar = { if (rutaActual != "registro" && rutaActual != "login"){
+                    BarraNavegacion(navController)
+                } } ) {
                     innerPadding ->
-                    FondoCarrusel(modifier = Modifier.padding(innerPadding))
+                    CarajoFarmMain(modifier = Modifier.padding(innerPadding))
+                    //FondoCarrusel(modifier = Modifier.padding(innerPadding))
+                    //Login(modifier = Modifier.padding(innerPadding))
                     //Registro(modifier = Modifier.padding(innerPadding))
                     //Tragaperras(modifier = Modifier.padding(innerPadding))
                     //DiceGame(modifier = Modifier.padding(innerPadding))

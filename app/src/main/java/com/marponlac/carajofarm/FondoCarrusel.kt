@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -90,7 +91,7 @@ fun FilaCarruselPreview(){
 @Composable
 fun FondoCarrusel(modifier: Modifier){
     var usuario by rememberSaveable { mutableStateOf("") }
-    var password by rememberSaveable {mutableStateOf("") }
+    var password by rememberSaveable { mutableStateOf("") }
     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().background(Color.Black)){
         Column(Modifier.zIndex(-1f)) {
             Spacer(Modifier.padding(top = 60.dp))
@@ -106,13 +107,25 @@ fun FondoCarrusel(modifier: Modifier){
                 FilaCarrusel(listOf(R.drawable.aceite, R.drawable.cerezas, R.drawable.licor, R.drawable.huevo), haciaIzquierda = true)
             }
         }
-        Box(Modifier.zIndex(1f).background(Color.White).size(300.dp)){
-            Column() {
-                Text("LOGIN", color = Color.Black)
+        Box(Modifier.zIndex(1f).background(Color.White).size(350.dp), contentAlignment = Alignment.Center){
+            Column(verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                Row() {
+                    Text("LOGIN", color = Color.Black)
+                }
                 Spacer(Modifier.padding(15.dp))
-                TextField(value = "", onValueChange = {usuario = it}, label = {Text("Usuario")})
+                Row() {
+                    TextField(value = usuario, onValueChange = {usuario = it}, label = {Text("Usuario")})
+                }
                 Spacer(Modifier.padding(15.dp))
-                TextField(value = "", onValueChange = {password = it}, label = {Text("Contraseña")})
+                Row() {
+                    TextField(value = password, onValueChange = {password = it}, label = {Text("Contraseña")})
+                }
+                Spacer(Modifier.padding(15.dp))
+                Row() {
+                    Button(onClick = {}) {
+                        Text("Login")
+                    }
+                }
             }
         }
     }

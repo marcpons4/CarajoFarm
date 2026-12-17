@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,41 +29,44 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.marponlac.carajofarm.R
 import com.marponlac.carajofarm.ui.theme.primario
 import com.marponlac.carajofarm.ui.theme.secundario
 import com.marponlac.carajofarm.ui.theme.texto
 
 @Composable
-fun Registro(modifier: Modifier){
-    var nombre by rememberSaveable { mutableStateOf("") }
-    var password by rememberSaveable {mutableStateOf("") }
-    var passConfirm by rememberSaveable {mutableStateOf("") }
-    Column(modifier.fillMaxSize().padding(start = 30.dp, end = 30.dp, top = 60.dp, bottom = 90.dp).background(primario), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+fun Registro(navController: NavController, viewModel: UsuarioViewModel){
+    Column(Modifier.fillMaxSize().padding(start = 30.dp, end = 30.dp, top = 60.dp, bottom = 90.dp).background(primario), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.padding(bottom = 20.dp)) {
             Box(Modifier.background(secundario).height(100.dp).width(300.dp), contentAlignment = Alignment.Center){
                 Text("Registro", color = texto, style = MaterialTheme.typography.headlineLarge)
             }
         }
         Row(Modifier.padding(bottom = 20.dp)) {
-            Campo(etiqueta = "Nombre", s = nombre) {nombre = it}
+            Campo(etiqueta = "Nombre", s = viewModel.nombre, onUserChange = {viewModel.actualizarNombre(it)})
         }
         Row(Modifier.padding(bottom = 20.dp)) {
-            Campo(etiqueta = "Contraseña", s = password) {password = it}
+            Campo(etiqueta = "Contraseña", s = viewModel.password, onUserChange = {viewModel.actualizarPassword(it)})
         }
         Row(Modifier.padding(bottom = 20.dp)) {
-            Campo(etiqueta = "Confirmar contraseña", s = passConfirm) {passConfirm = it }
+            Campo(etiqueta = "Confirmar contraseña", s = viewModel.confirmarPassword, onUserChange = {viewModel.actualizarConfirmarPassword(it)})
         }
         Row(Modifier.padding(bottom = 20.dp)) {
-            Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = secundario), modifier = Modifier.width(190.dp).height(50.dp)) {
+            Button(onClick = {
+                navController.navigate(Pantalla.Home.ruta)
+                             }, colors = ButtonDefaults.buttonColors(containerColor = secundario), modifier = Modifier.width(190.dp).height(50.dp)) {
                 Text("Registrarse", color = texto, style = MaterialTheme.typography.bodyMedium)
             }
         }
         Row(Modifier.padding(bottom = 20.dp)) {
-            Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = secundario), modifier = Modifier.width(190.dp)) {
+            Button(onClick = {
+                navController.navigate(Pantalla.Login.ruta)
+                             }, colors = ButtonDefaults.buttonColors(containerColor = secundario), modifier = Modifier.width(190.dp)) {
                 Text("Ya tienes cuenta?\nInicia sesión", color = texto, style = MaterialTheme.typography.bodyMedium)
             }
         }
@@ -77,10 +81,11 @@ fun Registro(modifier: Modifier){
             Spacer(Modifier.padding(15.dp))
             Box(Modifier.background(secundario).size(70.dp)
                 .border(border = BorderStroke(1.dp, texto)), contentAlignment = Alignment.Center){
-                Image(painter = painterResource(R.drawable.facebook), contentDescription = "Facebook", modifier = Modifier
-                    .fillMaxSize()
-                    .padding(8.dp),
-                    contentScale = ContentScale.Fit)
+                Button(onClick = {}) {
+                    Image(painter = painterResource(R.drawable.facebook), contentDescription = "Facebook", modifier = Modifier
+                        .fillMaxSize()
+                    )
+                }
 
             }
             Spacer(Modifier.padding(15.dp))
